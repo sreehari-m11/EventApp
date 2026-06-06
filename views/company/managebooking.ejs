@@ -1,0 +1,29 @@
+<% layout('/layouts/boilerplate') %>
+
+    <% if(company.bookings.length){ %>
+        <% for(let booking of company.bookings){ %>
+            <div class="card w-75 mb-3">
+                <div class="card-body">
+                    <h4 class="card-title">
+                        <%= booking.type %>
+                    </h4>
+                    <p class="card-text">
+                        <%= booking.name %>
+                    </p>
+                    <p class="card-text">
+                        <%= booking.location %>
+                            | <%= booking.mobile %>
+                    </p>
+                    <% if(booking.status==='submitted' ){ %>
+                        <form action="/companies/mycompany/bookings/<%= booking._id %>?_method=PUT" method="POST">
+                            <button class="btn btn-success">Approve</button>
+                        </form>
+                        <% }else{ %>
+                            <button class="btn btn-success" disabled>Approved</button>
+                            <% } %>
+                </div>
+            </div>
+            <% } %>
+                <% }else{ %>
+                    <h1>There are no bookings</h1>
+                    <% } %>

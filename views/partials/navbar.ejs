@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/companies">EventApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" aria-current="page" href="/companies">Home</a>
+                <% if(currentUser && currentUser.role==='customer' ){ %>
+                    <a class="nav-link" href="#">My bookings</a>
+                    <% } %>
+                        <% if(currentUser && currentUser.role==='company' ){ %>
+                            <% if(!currentCompany){ %>
+                                <a class="nav-link" href="/companies/new">Add my company</a>
+                                <% } %>
+                                    <a class="nav-link" href="/companies/mycompany">Company Dashboard</a>
+                                    <% } %>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <% if(!currentUser){ %>
+                    <a class="nav-link ms-auto" href="/login">Login</a>
+                    <a class="nav-link ms-auto" href="/register">Register</a>
+                    <% }else{ %>
+                        <a class="nav-link ms-auto" href="/logout">Logout</a>
+                        <% } %>
+            </div>
+        </div>
+    </div>
+</nav>

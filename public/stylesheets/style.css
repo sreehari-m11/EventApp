@@ -1,0 +1,24 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    height: 35rem;
+
+    img {
+        height: 300px;
+    }
+
+    .card-description {
+        height: 5rem;
+    }
+}
+
+.navbar {
+    border-bottom: 1px solid #eee;
+    background: white !important;
+}
