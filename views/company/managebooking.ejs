@@ -1,26 +1,53 @@
 <% layout('/layouts/boilerplate') %>
 
     <% if(company.bookings.length){ %>
+        <h1 class="text-center mb-5">All Bookings</h1>
         <% for(let booking of company.bookings){ %>
-            <div class="card w-75 mb-3">
-                <div class="card-body">
-                    <h4 class="card-title">
-                        <%= booking.type %>
-                    </h4>
-                    <p class="card-text">
-                        <%= booking.name %>
-                    </p>
-                    <p class="card-text">
-                        <%= booking.location %>
-                            | <%= booking.mobile %>
-                    </p>
-                    <% if(booking.status==='submitted' ){ %>
-                        <form action="/companies/mycompany/bookings/<%= booking._id %>?_method=PUT" method="POST">
-                            <button class="btn btn-success">Approve</button>
-                        </form>
-                        <% }else{ %>
-                            <button class="btn btn-success" disabled>Approved</button>
-                            <% } %>
+            <div class="container">
+                <div class="row g-3 booking-card mb-5 p-3">
+                    <div class="col-md-3 d-flex justify-content-start align-items-center">
+                        <h4>
+                            <%= booking.type %>
+                        </h4>
+                    </div>
+                    <div class="col-md-3 d-flex justify-content-center align-items-center">
+                        <p>
+                            <%= booking.name %>
+                        </p>
+                    </div>
+                    <div class="col-md-3 d-flex justify-content-center align-items-center">
+                        <p>
+                            <%= booking.location %>
+                                | <%= booking.mobile %>
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 d-flex justify-content-start align-items-center">
+                        <% if(booking.status==='declined' ){ %>
+                            <div>
+                                <a href="/companies/mycompany/bookings/<%= booking._id %>"
+                                    class="btn btn-danger me-2">Details</a>
+                            </div>
+                            <% }else{ %>
+                                <div>
+                                    <a href="/companies/mycompany/bookings/<%= booking._id %>"
+                                        class="btn btn-dark me-2">Details</a>
+                                </div>
+                                <% } %>
+                                    <% if(booking.status==='submitted' ){ %>
+
+                                        <form action="/companies/mycompany/bookings/<%= booking._id %>?_method=PUT"
+                                            method="POST">
+                                            <button class="btn btn-success">Approve</button>
+                                        </form>
+
+                                        <% }else if (booking.status==='approved' ){ %>
+
+                                            <h6 class="text-success">This is an approved booking!</h6>
+                                            <% }else{ %>
+                                                <h6 class="text-danger">This is a declined booking!</h6>
+                                                <% } %>
+                    </div>
                 </div>
             </div>
             <% } %>

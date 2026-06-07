@@ -1,0 +1,49 @@
+<% layout('/layouts/boilerplate') %>
+
+    <h1 class="mb-5 text-center">All Bookings</h1>
+
+    <% for(let booking of bookings){ %>
+        <div class="container">
+            <div class="row g-3 booking-card mb-5 p-3">
+                <div class="col-md-3 d-flex justify-content-center align-items-center">
+                    <h4>
+                        <%= booking.company.name %>
+                    </h4>
+                </div>
+                <div class="col-md-3 d-flex justify-content-center align-items-center">
+                    <h6>
+                        <%= booking.type %>
+                    </h6>
+                </div>
+                <div class="col-md-2 d-flex justify-content-center align-items-center">
+                    <p>
+                        <%= booking.date.toLocaleDateString('en-IN') %>
+                    </p>
+                </div>
+                <div class="col-md-4 d-flex justify-content-start align-items-center">
+                    <% if(booking.status==='declined' ){ %>
+                        <div>
+                            <a href="/companies/mybookings/<%= booking._id %>" class="btn btn-dark me-3">Details</a>
+                        </div>
+                        <% }else{ %>
+                            <div>
+                                <a href="/companies/mybookings/<%= booking._id %>" class="btn btn-dark me-3">Details</a>
+                            </div>
+                            <% } %>
+
+
+                                <% if(booking.status==='submitted' ){ %>
+                                    <a href="/companies/mybookings/<%= booking._id %>/edit"
+                                        class="btn btn-dark me-3">Edit</a>
+                                    <button class="btn btn-danger me-3">Delete</button>
+                                    <h6 class="text-secondary">Status: Submitted!</h6>
+                                    <% }else if(booking.status==='approved' ){ %>
+                                        <h6 class="text-success">Status: Approved!</h6>
+                                        <% }else{ %>
+                                            <h6 class="text-danger">Status: Declined!</h6>
+                                            <% } %>
+                </div>
+
+            </div>
+        </div>
+        <% } %>

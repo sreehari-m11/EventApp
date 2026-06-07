@@ -8,6 +8,7 @@ const flash = require('connect-flash');
 const session = require('express-session');
 const companyRoutes = require('./routes/company')
 const userRoutes = require('./routes/user');
+const reviewRoutes = require('./routes/review');
 const ExpressError = require('./utils/ExpressError');
 const User = require('./models/user')
 const Company = require('./models/company')
@@ -74,6 +75,7 @@ app.use(async (req, res, next) => {
 
 app.use('/companies', companyRoutes)
 app.use('/', userRoutes)
+app.use('/companies/:id/reviews', reviewRoutes)
 
 app.get('/', (req, res) => {
     res.redirect('/companies');

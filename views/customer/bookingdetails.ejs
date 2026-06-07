@@ -1,0 +1,60 @@
+<% layout('/layouts/boilerplate') %>
+
+    <div class="container booking-card p-5 mb-5">
+        <h1 class="text-center">BOOKING DETAILS</h1>
+        <h6 class="pt-5">COMPANY</h6>
+        <hr>
+        <h2 class="mb-5">
+            <%= booking.company.name %>
+        </h2>
+
+
+        <h6>BOOKED BY</h6>
+        <hr>
+        <h2 class="mb-5">
+            <%= booking.name %>
+        </h2>
+
+
+        <h6>CONTACT DETAILS</h6>
+        <hr>
+        <h4>Email: <%= booking.email %>
+        </h4>
+        <h4 class="mb-5">Mobile: <%= booking.mobile %>
+        </h4>
+
+
+        <h6 class="pt-3">EVENT DETAILS</h6>
+        <hr>
+        <h4>
+            <%= booking.type %>
+        </h4>
+        <h4>
+            <%= booking.date.toLocaleDateString('en-IN') %>
+        </h4>
+        <h4 class="text-body-secondary mb-5">
+            <%= booking.location %>
+        </h4>
+
+        <div class="d-grid mb-5">
+
+            <% if(booking.status==='submitted' ){ %>
+                <a href="/companies/mybookings/<%= booking._id %>/edit" class="btn btn-success mb-3">Edit Details</a>
+                <a href="/companies/mybookings" class="btn btn-info">Back to My Bookings</a>
+                <% }else if(booking.status==='approved' ){ %>
+                    <div class="text-center mb-3">
+                        <h6 class="text-success">Booking status: Booking approved by company!</h6>
+                    </div>
+                    <div class="text-center">
+                        <a href="/companies/mybookings" class="btn btn-info">Back to My Bookings</a>
+                    </div>
+                    <% }else{ %>
+                        <div class="text-center mb-3">
+                            <h6 class="text-danger">Booking status: Booking declined by company!</h6>
+                        </div>
+                        <div class="text-center">
+                            <a href="/companies/mybookings" class="btn btn-info">Back to My Bookings</a>
+                        </div>
+                        <% } %>
+        </div>
+    </div>

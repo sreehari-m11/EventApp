@@ -9,7 +9,7 @@
             <div class="navbar-nav">
                 <a class="nav-link" aria-current="page" href="/companies">Home</a>
                 <% if(currentUser && currentUser.role==='customer' ){ %>
-                    <a class="nav-link" href="#">My bookings</a>
+                    <a class="nav-link" href="/companies/mybookings">My bookings</a>
                     <% } %>
                         <% if(currentUser && currentUser.role==='company' ){ %>
                             <% if(!currentCompany){ %>

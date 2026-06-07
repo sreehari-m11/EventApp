@@ -14,7 +14,7 @@ const seedCompanies = [
         image: 'https://picsum.photos/seed/1/400/300',
         description: 'Premium concert and live music event management with world class sound systems.',
         location: 'Kochi, Kerala',
-        owner: '6a1d5c0b489c3bfa3344c12d'
+        owner: '6a254cc797c9269effa2731c'
     },
     {
         name: 'Royal Catering Co.',
@@ -23,7 +23,7 @@ const seedCompanies = [
         image: 'https://picsum.photos/seed/2/400/300',
         description: 'Authentic Kerala cuisine and premium catering services for all occasions.',
         location: 'Kozhikode, Kerala',
-        owner: '6a1d5c0b489c3bfa3344c12d'
+        owner: '6a254cf497c9269effa2731d'
     },
     {
         name: 'Dream Weddings',
@@ -32,7 +32,7 @@ const seedCompanies = [
         image: 'https://picsum.photos/seed/3/400/300',
         description: 'Creating magical wedding experiences tailored to your dream day.',
         location: 'Thrissur, Kerala',
-        owner: '6a1d5c0b489c3bfa3344c12d'
+        owner: '6a254d6597c9269effa2731e'
     },
     {
         name: 'Stellar Productions',
@@ -41,7 +41,7 @@ const seedCompanies = [
         image: 'https://picsum.photos/seed/4/400/300',
         description: 'Full scale event production for corporate events and private parties.',
         location: 'Kannur, Kerala',
-        owner: '6a1d5c0b489c3bfa3344c12d'
+        owner: '6a254d8697c9269effa2731f'
     },
     {
         name: 'Malabar Events',
@@ -50,7 +50,7 @@ const seedCompanies = [
         image: 'https://picsum.photos/seed/5/400/300',
         description: 'Northern Kerala\'s finest event management company for all occasions.',
         location: 'Kasaragod, Kerala',
-        owner: '6a1d5c0b489c3bfa3344c12d'
+        owner: '6a254da197c9269effa27320'
     }
 ];
 

@@ -27,6 +27,10 @@ const bookingSchema = new Schema({
         type: String,
         required: true
     },
+    details: {
+        type: String,
+        required: true
+    },
     //BOOKED COMPANY
     company: {
         type: Schema.Types.ObjectId,
@@ -34,8 +38,13 @@ const bookingSchema = new Schema({
     },
     status: {
         type: String,
-        enum: ['submitted', 'approved'],
+        enum: ['submitted', 'approved', 'declined'],
         default: 'submitted'
+    },
+    //BOOKED BY
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'User'
     }
 })
 

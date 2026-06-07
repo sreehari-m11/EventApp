@@ -1,8 +1,10 @@
 <% layout('/layouts/boilerplate') %>
 
     <div class="row">
-        <div class="col-4 offset-4">
+        <div class="col-6 offset-3 booking-card py-4 mb-5">
             <form action="/companies/<%= id %>/booking" method="POST">
+                <h5 class="mb-3 text-secondary">Contact Details</h5>
+                <hr>
                 <div>
                     <label for="name" class="form-label">Your name</label>
                     <input type="text" id="name" class="form-control" name="booking[name]">
@@ -15,11 +17,12 @@
                     <label for="mobile" class="form-label">Your mobile number</label>
                     <input type="text" id="mobile" class="form-control" name="booking[mobile]">
                 </div>
-                <div class="mt-3 mb-3">
-                    <h5 class="mb-3">Event Details:</h5>
 
+                <div class="mt-5 mb-3">
+                    <h5 class="mb-3 text-secondary">Event Details</h5>
+                    <hr>
                     <div>
-                        <label for="type" class="form-label">Event type(Wedding, Concert, Catering...)</label>
+                        <label for="type" class="form-label">Event type (Wedding, Concert, Catering...)</label>
                         <input type="text" id="type" class="form-control" name="booking[type]">
                     </div>
                     <div>
@@ -30,9 +33,16 @@
                         <label for="location" class="form-label">Location</label>
                         <input type="text" id="location" class="form-control" name="booking[location]">
                     </div>
+                    <div class="form-floating mt-3">
+                        <textarea class="form-control" id="details" name="booking[details]" style="height: 150px"
+                            required></textarea>
+                        <label for="details">Specify all of your requirments for the event...</label>
+                    </div>
 
                 </div>
-                <button class="btn btn-success">Submit booking</button>
+                <div class="d-grid">
+                    <button class="btn btn-dark">Submit booking</button>
+                </div>
             </form>
         </div>
     </div>

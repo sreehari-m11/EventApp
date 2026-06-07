@@ -29,7 +29,11 @@ const companySchema = new Schema({
     owner: {
         type: Schema.Types.ObjectId,
         ref: 'User'
-    }
+    },
+    reviews: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Review'
+    }]
 });
 
 companySchema.post('findOneAndDelete', async function (doc) {
@@ -37,6 +41,11 @@ companySchema.post('findOneAndDelete', async function (doc) {
         await Booking.deleteMany({
             _id: {
                 $in: doc.bookings
+            }
+        });
+        await Review.deleteMany({
+            _id: {
+                $in: doc.reviews
             }
         })
     }

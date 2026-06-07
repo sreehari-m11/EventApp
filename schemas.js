@@ -18,6 +18,14 @@ module.exports.companySchema = Joi.object({
         contact: Joi.number().required(),
         image: Joi.string().required(),
         description: Joi.string().required(),
-        location: Joi.string().required()
+        location: Joi.string().required(),
+        details: Joi.string().required()
     }).required()
 });
+
+module.exports.reviewSchema = ({
+    review: Joi.object({
+        rating: Joi.number().required(),
+        text: Joi.string().required()
+    }).required()
+})
