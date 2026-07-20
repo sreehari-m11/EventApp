@@ -15,9 +15,9 @@ const companySchema = new Schema({
         type: Number,
         required: true
     },
-    image: {
+    images: [{
         type: String
-    },
+    }],
     description: {
         type: String
     },

@@ -1,0 +1,29 @@
+<% layout('/layouts/boilerplate') %>
+
+    <div class="row">
+        <% for(let company of companies){ %>
+            <div class="col-lg-4 mb-3">
+                <div class="card">
+                    <img src="<%= company.images[0] %>" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <%= company.name %>
+                        </h5>
+                        <p class="card-text card-description">
+                            <%= company.description %>
+                        </p>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item text-body-secondary">
+                            <%= company.location %>
+                        </li>
+                    </ul>
+                    <div class="card-body">
+                        <div class="d-grid">
+                            <a href="/companies/<%= company._id %>" class="btn btn-dark">View details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+    </div>

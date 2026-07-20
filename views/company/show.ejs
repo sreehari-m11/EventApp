@@ -6,7 +6,26 @@
         </h1>
         <div class="row mb-5">
             <div class="col-lg-6">
-                <img src="<%= company.image  %>" alt="" class="w-100 rounded-4">
+                <div id="topCarousel" class="carousel slide h-100" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4" style="height: 500px;">
+                        <% company.images.forEach((img, i)=> { %>
+                            <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+                                <img src="<%= img %>" class="d-block w-100 rounded-4"
+                                    style="height: 500px; object-fit: cover;">
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% if(company.images.length> 1) { %>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#topCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#topCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                        <% } %>
+                </div>
             </div>
             <div class="col-lg-6">
                 <h6>
@@ -50,10 +69,44 @@
 
         <h6 class="pt-3">BOOK US FOR YOUR EVENT</h6>
         <hr>
-        <div class="card-body">
+        <div class="card-body mb-5">
             <a href="/companies/<%= company._id %>/booking" class="btn btn-dark">Book an event</a>
         </div>
+
+        <h6 class="pt-3">IMAGE GALLERY</h6>
+        <hr>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8 offset-2">
+                    <div id="companyCarousel" class="carousel slide">
+                        <div class="carousel-inner">
+                            <% company.images.forEach((img, i)=> { %>
+                                <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+                                    <img src="<%= img %>" class="d-block w-100 rounded-4"
+                                        style="height:600px; object-fit:cover;">
+                                </div>
+                                <% }) %>
+                        </div>
+                        <% if(company.images.length> 1) { %>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#companyCarousel"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#companyCarousel"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                            <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
     </div>
+
+
+
     <div class="container mb-5">
         <div class="row">
             <hr>
@@ -91,7 +144,7 @@
 
 
             <div class="col-md-6">
-                <form action="/companies/<%= company._id %>/reviews" method="POST">
+                <form action="/companies/<%= company._id %>/reviews" method="POST" novalidate class="validated-form">
                     <h4 class="mb-3">Leave a rating and a review</h4>
                     <div>
                         <fieldset class="starability-basic">
@@ -110,7 +163,8 @@
                         </fieldset>
                     </div>
                     <div class="form-floating">
-                        <textarea class="form-control" id="review" name="review[text]" style="height: 100px"></textarea>
+                        <textarea class="form-control" id="review" name="review[text]" style="height: 100px"
+                            required></textarea>
                         <label for="review">Your review... (0 star rating is considered as 1 star
                             rating
                             which is the lowest)</label>

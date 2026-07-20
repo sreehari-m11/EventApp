@@ -1,29 +1,84 @@
-<% layout('/layouts/boilerplate') %>
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="row">
-        <% for(let company of companies){ %>
-            <div class="col-lg-4 mb-3">
-                <div class="card">
-                    <img src="<%= company.image %>" class="card-img-top" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <%= company.name %>
-                        </h5>
-                        <p class="card-text card-description">
-                            <%= company.description %>
-                        </p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item text-body-secondary">
-                            <%= company.location %>
-                        </li>
-                    </ul>
-                    <div class="card-body">
-                        <div class="d-grid">
-                            <a href="/companies/<%= company._id %>" class="btn btn-dark">View details</a>
-                        </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home|EventApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/stylesheets/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column justify-content-center align-items-center">
+
+    <div class="">
+        <header>
+            <a href="/" class="head me-4">EventApp</a>
+        </header>
+    </div>
+
+    <div class="mt-5 text-center hero p-5">
+        <h1 class="tag mb-3">Discover trusted event management <br> companies for your special moments</h1>
+        <h3 class="tag">-Explore, compare, and connect with event professionals who turn your ideas into reality.</h3>
+
+
+        <div>
+            <a href="/companies" class="btn">Explore all companies</a>
+        </div>
+    </div>
+
+    <% if(!currentUser){ %>
+
+        <div class="pt-5">
+            <h4 class="text-center">REGISTER YOUR ACCOUNT AS</h4>
+            <div class="row g-3 mb-5">
+                <div class="col-md-6 d-flex justify-content-center justify-content-md-end">
+                    <div class="px-5 reg d-flex flex-column justify-content-center">
+                        <img src="/images/customer.svg" alt="" class="logo">
+                        <a href="/register" class="btn">Customer</a>
                     </div>
                 </div>
+                <div class="col-md-6 d-flex justify-content-center justify-content-md-start">
+                    <div class="px-5 reg d-flex flex-column justify-content-center">
+                        <img src="/images/company.svg" alt="" class="logo">
+                        <a href="/register" class="btn">Company</a>
+                    </div>
+                </div>
+                <h4 class="text-center mt-5">ALREADY HAVE AN ACCOUNT?</h4>
+                <div class="col-md-6 offset-md-3 d-flex justify-content-center">
+                    <div class="px-5 reg d-flex flex-column justify-content-center">
+                        <img src="/images/login.svg" alt="" class="logo">
+                        <a href="/login" class="btn">Login</a>
+                    </div>
+                </div>
+
             </div>
-            <% } %>
-    </div>
+        </div>
+        <% } %>
+
+
+            <footer class="mt-auto text-white-50">
+                <p>&copy;EventApp 2026</p>
+            </footer>
+
+
+            <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+                integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+                crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+                integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+                crossorigin="anonymous"></script>
+
+
+
+
+</body>
+
+</html>

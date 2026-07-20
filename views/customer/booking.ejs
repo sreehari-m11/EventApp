@@ -2,20 +2,20 @@
 
     <div class="row">
         <div class="col-6 offset-3 booking-card py-4 mb-5">
-            <form action="/companies/<%= id %>/booking" method="POST">
+            <form action="/companies/<%= id %>/booking" method="POST" novalidate class="validated-form">
                 <h5 class="mb-3 text-secondary">Contact Details</h5>
                 <hr>
                 <div>
                     <label for="name" class="form-label">Your name</label>
-                    <input type="text" id="name" class="form-control" name="booking[name]">
+                    <input type="text" id="name" class="form-control" name="booking[name]" required>
                 </div>
                 <div>
                     <label for="email" class="form-label">Your email</label>
-                    <input type="email" id="email" class="form-control" name="booking[email]">
+                    <input type="email" id="email" class="form-control" name="booking[email]" required>
                 </div>
                 <div>
                     <label for="mobile" class="form-label">Your mobile number</label>
-                    <input type="text" id="mobile" class="form-control" name="booking[mobile]">
+                    <input type="text" id="mobile" class="form-control" name="booking[mobile]" required>
                 </div>
 
                 <div class="mt-5 mb-3">
@@ -23,15 +23,15 @@
                     <hr>
                     <div>
                         <label for="type" class="form-label">Event type (Wedding, Concert, Catering...)</label>
-                        <input type="text" id="type" class="form-control" name="booking[type]">
+                        <input type="text" id="type" class="form-control" name="booking[type]" required>
                     </div>
                     <div>
                         <label for="date" class="form-label">Event date</label>
-                        <input type="date" id="type" class="form-control" name="booking[date]">
+                        <input type="date" id="type" class="form-control" name="booking[date]" required>
                     </div>
                     <div>
                         <label for="location" class="form-label">Location</label>
-                        <input type="text" id="location" class="form-control" name="booking[location]">
+                        <input type="text" id="location" class="form-control" name="booking[location]" required>
                     </div>
                     <div class="form-floating mt-3">
                         <textarea class="form-control" id="details" name="booking[details]" style="height: 150px"

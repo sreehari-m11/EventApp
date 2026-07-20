@@ -1,30 +1,73 @@
 <% layout('/layouts/boilerplate') %>
     <div class="row mb-5">
         <div class="col-5 offset-4">
-            <form action="/companies/new" method="POST">
+            <form action="/companies/new" method="POST" novalidate class="validated-form">
                 <div>
                     <label for="name" class="form-label">Company name</label>
-                    <input type="text" id="name" class="form-control" name="company[name]">
+                    <input type="text" id="name" class="form-control" name="company[name]" required>
                 </div>
                 <div>
                     <label for="email" class="form-label">Company email</label>
-                    <input type="email" id="email" class="form-control" name="company[email]">
+                    <input type="email" id="email" class="form-control" name="company[email]" required>
                 </div>
                 <div>
                     <label for="contact" class="form-label">Contact number</label>
-                    <input type="text" id="contact" class="form-control" name="company[contact]">
+                    <input type="text" id="contact" class="form-control" name="company[contact]" required>
                 </div>
                 <div>
-                    <label for="image" class="form-label">Image url of company</label>
-                    <input type="text" id="image" class="form-control" name="company[image]">
+                    <!-- Three hidden inputs for image URLs -->
+                    <input type="hidden" id="imageUrl0" name="company[images][0]">
+                    <input type="hidden" id="imageUrl1" name="company[images][1]">
+                    <input type="hidden" id="imageUrl2" name="company[images][2]">
+
+                    <!-- Upload button -->
+                    <button type="button" id="uploadBtn" class="btn btn-secondary mt-3">
+                        Upload Images (Max 3)
+                    </button>
+
+                    <!-- Preview container -->
+                    <div id="previewContainer" class="d-flex gap-2 mt-2"></div>
+
+                    <script src="https://upload-widget.cloudinary.com/global/all.js"></script>
+                    <script>
+                        let uploadCount = 0;
+
+                        const widget = cloudinary.createUploadWidget({
+                            cloudName: '<%= cloudName %>',
+                            uploadPreset: '<%= uploadPreset %>',
+                            maxFiles: 3,
+                            multiple: true,
+                            resourceType: 'image'
+                        }, (error, result) => {
+                            if (result.event === 'success') {
+                                // Store URL in corresponding hidden input
+                                document.getElementById(`imageUrl${uploadCount}`).value = result.info.secure_url;
+
+                                // Show preview
+                                const img = document.createElement('img');
+                                img.src = result.info.secure_url;
+                                img.style.width = '100px';
+                                img.style.height = '100px';
+                                img.style.objectFit = 'cover';
+                                img.style.borderRadius = '8px';
+                                document.getElementById('previewContainer').appendChild(img);
+
+                                uploadCount++;
+                            }
+                        });
+
+                        document.getElementById('uploadBtn').addEventListener('click', () => {
+                            widget.open();
+                        });
+                    </script>
                 </div>
                 <div>
                     <label for="location" class="form-label">Location</label>
-                    <input type="text" id="location" class="form-control" name="company[location]">
+                    <input type="text" id="location" class="form-control" name="company[location]" required>
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Company description</label>
-                    <textarea class="form-control" name="company[description]" id="description"></textarea>
+                    <textarea class="form-control" name="company[description]" id="description" required></textarea>
                 </div>
                 <div class="text-center">
                     <button class="btn btn-success">Create company</button>

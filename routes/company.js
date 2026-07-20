@@ -9,14 +9,17 @@ const { validateBooking, validateCompany, isLoggedIn, isCompany, isCustomer, isO
 
 router.get('/', async (req, res) => {
     const companies = await Company.find({});
-    res.render('home', { companies });
+    res.render('company/home', { companies });
 })
 
 router.get('/new', isLoggedIn, isCompany, isExistingCompany, async (req, res) => {
-    res.render('company/new');
+    res.render('company/new', {
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+        uploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET
+    });
 })
 
-router.post('/new', isLoggedIn, isCompany, isExistingCompany, async (req, res) => {
+router.post('/new', isLoggedIn, isCompany, isExistingCompany, validateCompany, async (req, res) => {
     const company = new Company(req.body.company);
     company.owner = req.user._id;
     await company.save()
@@ -26,6 +29,11 @@ router.post('/new', isLoggedIn, isCompany, isExistingCompany, async (req, res) =
 
 router.get('/mycompany', isLoggedIn, isCompany, async (req, res) => {
     const company = await Company.findOne({ owner: req.user._id });
+    const existingCompany = await Company.findOne({ owner: req.user._id });
+    if (!existingCompany) {
+        req.flash('error', 'Sorry, you need to create a company first');
+        return res.redirect('/companies/new');
+    }
     res.render('company/myCompany', { company });
 })
 
@@ -44,14 +52,29 @@ router.get('/mycompany/edit/:id', isLoggedIn, isOwner, async (req, res) => {
         req.flash('error', 'Cannot find any company');
         return res.redirect('/mycompany');
     }
-    res.render('company/edit', { company });
+    res.render('company/edit', {
+        company, cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+        uploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET
+    });
 })
 
-router.put('/mycompany/edit/:id', isLoggedIn, isCompany, isOwner, async (req, res) => {
+router.put('/mycompany/edit/:id', isLoggedIn, isCompany, isOwner, validateCompany, async (req, res) => {
     const { id } = req.params;
-    const company = await Company.findByIdAndUpdate(id, { ...req.body.company });
+    const updatedData = { ...req.body.company };
+
+    // Only update images if new ones uploaded
+    const newImages = Object.values(req.body.company.images || {})
+        .filter(img => img && img.trim() !== '');
+
+    if (newImages.length > 0) {
+        updatedData.images = newImages;
+    } else {
+        delete updatedData.images; // keep existing images
+    }
+
+    await Company.findByIdAndUpdate(id, updatedData);
     req.flash('success', 'Successfully edited your company info');
-    res.redirect(`/companies/mycompany`);
+    res.redirect('/companies/mycompany');
 })
 
 router.get('/mycompany/bookings', isLoggedIn, isCompany, isOwner, async (req, res) => {
@@ -84,7 +107,7 @@ router.get('/mybookings/:id/edit', isLoggedIn, isCustomer, isApproved, async (re
     res.render('customer/editbooking', { booking });
 })
 
-router.put('/mybookings/:id/edit', isLoggedIn, isCustomer, async (req, res) => {
+router.put('/mybookings/:id/edit', isLoggedIn, isCustomer, validateBooking, async (req, res) => {
     const { id } = req.params;
     await Booking.findByIdAndUpdate(id, { ...req.body.booking });
     req.flash('success', 'Successfully edited your booking');
@@ -115,6 +138,14 @@ router.get('/:id/booking', isLoggedIn, isCustomer, (req, res) => {
 
 router.post('/:id/booking', isLoggedIn, isCustomer, validateBooking, async (req, res) => {
     const { id } = req.params;
+
+    const oneWeekFromNow = new Date();
+    oneWeekFromNow.setDate(oneWeekFromNow.getDate() + 7)
+    if (new Date(req.body.booking.date) < oneWeekFromNow) {
+        req.flash('error', 'Booking date is too early, booking must be 1 week in advance')
+        return res.redirect(`/companies/${id}`);
+    }
+
     const company = await Company.findById(id);
     const booking = new Booking(req.body.booking);
     booking.company = company._id;

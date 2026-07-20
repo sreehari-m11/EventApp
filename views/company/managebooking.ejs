@@ -36,8 +36,9 @@
                                 <% } %>
                                     <% if(booking.status==='submitted' ){ %>
 
-                                        <form action="/companies/mycompany/bookings/<%= booking._id %>?_method=PUT"
+                                        <form action="/companies/mycompany/bookings/<%= booking._id %>?_method=PATCH"
                                             method="POST">
+                                            <input type="hidden" name="status" value="approved">
                                             <button class="btn btn-success">Approve</button>
                                         </form>
 

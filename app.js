@@ -1,3 +1,7 @@
+if (process.env.NODE_ENV != "production") {
+    require('dotenv').config();
+}
+
 const express = require('express');
 const app = express();
 const path = require('path')
@@ -78,7 +82,7 @@ app.use('/', userRoutes)
 app.use('/companies/:id/reviews', reviewRoutes)
 
 app.get('/', (req, res) => {
-    res.redirect('/companies');
+    res.render('home');
 })
 
 

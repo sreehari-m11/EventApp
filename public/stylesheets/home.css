@@ -1,0 +1,61 @@
+body {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url(https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    background-size: cover;
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+.btn {
+    background: white;
+    color: #636564;
+    padding: 12px 30px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #212628;
+    color: white;
+}
+
+.reg {
+    background: white;
+    color: #636564;
+    height: 200px;
+    border-radius: 12px;
+    width: 220px;
+    transition: transform 0.7s ease;
+
+    .btn {
+        background: #636564;
+        color: white;
+    }
+
+    .btn:hover {
+        color: #140A2F;
+    }
+}
+
+.reg:hover {
+    transform: scale(1.03);
+    z-index: 1;
+}
+
+
+.tag {
+    font-family: 'Playfair Display', sans-serif;
+    color: white;
+    line-height: 1.5;
+}
+
+.head {
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    font-size: 40px;
+    border-bottom: 0.25rem solid;
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+}
