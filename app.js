@@ -4,6 +4,7 @@ if (process.env.NODE_ENV != "production") {
 
 const express = require('express');
 const app = express();
+app.set('query parser', 'extended');
 const path = require('path')
 const mongoose = require('mongoose');
 const methodOverride = require('method-override');
@@ -14,6 +15,7 @@ const companyRoutes = require('./routes/company')
 const userRoutes = require('./routes/user');
 const reviewRoutes = require('./routes/review');
 const ExpressError = require('./utils/ExpressError');
+const sanitizeV5 = require('./utils/mongoSanitizeV5.js');
 const User = require('./models/user')
 const Company = require('./models/company')
 const passport = require('passport');
@@ -39,6 +41,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(sanitizeV5({ replaceWith: '_' }));
 
 app.use(session({
     secret: 'eventappsecret',
