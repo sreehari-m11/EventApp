@@ -1,4 +1,4 @@
-if (process.env.NODE_ENV != "production") {
+if (process.env.NODE_ENV !== "production") {
     require('dotenv').config();
 }
 
@@ -49,6 +49,8 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+        // secure:true,
+        name: 'eventapp',
         expires: Date.now() + 1000 * 60 * 60 * 24 * 7,
         maxAge: 1000 * 60 * 60 * 24 * 7
     }
